@@ -15,7 +15,30 @@
 
 右键点击下载好的 ZIP，选 **「全部解压」**，再打开解压后的文件夹，双击上表中的程序。首次启动需要一点时间。想从开始菜单打开，可在软件右上角选「••• → 安装到此电脑」。
 
-适用于 Windows 10 2004 及以上版本或 Windows 11，需 x64 电脑和支持低功耗蓝牙的适配器。当前版本为 v1.2.2，程序未做数字签名。[查看文件校验值](SHA256SUMS.txt) · [查看所有版本](https://github.com/chinheki/ClickTalk/releases)
+适用于 Windows 10 2004 及以上版本或 Windows 11，需 x64 电脑和支持低功耗蓝牙的适配器。[查看所有版本](https://github.com/chinheki/ClickTalk/releases)
+
+### 下载或打开时看到安全提示怎么办？
+
+轻按 v1.2.2 的两个版本都没有数字签名。下载时，Edge 可能提示「不常下载」。首次打开时，Windows 可能显示「未知发布者」或「Windows 已保护你的电脑」。
+
+- **先确认来源。** 请从本页上方的链接或 [轻按发布页](https://github.com/chinheki/ClickTalk/releases/tag/v1.2.2) 下载。来源不明、文件校验不一致或安全软件报告病毒时，请停止运行。
+- **如果系统直接阻止运行，请保留安全防护。** Windows 11 的「智能应用控制」可能会拦截未签名的程序，无法为单个应用放行。请勿关闭杀毒软件或系统保护。可以到[问题反馈页](https://github.com/chinheki/ClickTalk/issues/new)告诉我们 Windows 版本和提示原文，请隐去个人信息。
+
+<details>
+<summary>如何核对下载的 ZIP？</summary>
+
+1. 打开存放 ZIP 的文件夹，在文件资源管理器的地址栏输入 <code>powershell</code>，按回车。
+2. 复制下面这行命令，粘贴后按回车。它只读取压缩包并计算校验值。
+
+```powershell
+Get-FileHash -Algorithm SHA256 -Path .\ClickTalk*-v1.2.2-win-x64.zip | Format-List Path,Hash
+```
+
+3. 找到与下载文件同名的那一项，将 <code>Hash</code> 后的一整串字符与 [v1.2.2 校验值](https://github.com/chinheki/ClickTalk/blob/v1.2.2/SHA256SUMS.txt) 对照，字母大小写可以忽略。完全一致说明文件与发布时相同。校验值不能保证软件安全。
+
+微软说明 · [Edge 下载提示](https://support.microsoft.com/zh-cn/edge/how-can-smartscreen-help-protect-me-in-microsoft-edge) · [Windows 11 智能应用控制](https://support.microsoft.com/zh-cn/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions)
+
+</details>
 
 ## 第一次连接遥控器
 
