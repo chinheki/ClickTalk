@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+.vs/
+*.user
+model/
+release/
+lite/
+test.txt
+test-data/
+*.pdb
+*.log

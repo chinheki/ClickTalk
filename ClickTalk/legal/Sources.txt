@@ -1,0 +1,16 @@
+轻按 / ClickTalk 1.0，2026-12-23。非小米官方产品。应用代码按 GPL-3.0-only 提供，附完整源码及构建说明。以下第三方项目保留各自版权及许可。
+
+遥控器配图 RC001-remote-photo.png、RC003-remote-photo.png 来自 MoteDeck 项目 Resources 目录，© 2026 MoteDeck / Remote Mic contributors，GPL-3.0-only。图中品牌归各自所有者。应用使用原图并在运行时叠加按键提示。
+https://github.com/HZDavy/MoteDeck/tree/5f85d98881cb908a36f35e0578213840cb6726db/Resources
+
+ATVV 握手与解码、键值表参考 SayAll Windows 的公开实现，本应用以 C# 重新实现连接、界面、按键、识别与数据处理。© GetSayAll / HD838A and contributors，GPL-3.0-only。
+https://github.com/GetSayAll/remote-mic-app-windows/tree/d49322a48661d6cc3880cf29a3f4af91ee238425
+对照图 RC001.webp、RC003.webp 来自该版本 public 目录。
+
+sherpa-onnx 2.0.4，Copyright 2019-2023 Xiaomi Corporation / The Next-gen Kaldi development team，Apache 2.0
+https://github.com/k2-fsa/sherpa-onnx
+ONNX Runtime，Microsoft，MIT。https://github.com/microsoft/onnxruntime
+.NET Desktop Runtime 8，Microsoft / .NET Foundation，MIT。https://github.com/dotnet/runtime
+SenseVoiceSmall，FunASR 项目，模型文件、tokens.txt 和 zh.wav 样例由 csukuangfj 发布，详见 Model.txt、SenseVoice.txt。
+https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17
+配对与电池排查参考 https://www.mi.com/service/mitv/firstuse 和 https://www.mi.com/tw/support/faq/details/KA-05731/

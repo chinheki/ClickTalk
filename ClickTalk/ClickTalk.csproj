@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+  <OutputType>WinExe</OutputType>
+  <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+  <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+  <PlatformTarget>x64</PlatformTarget>
+  <UseWPF>true</UseWPF>
+  <UseWindowsForms>true</UseWindowsForms>
+  <Nullable>enable</Nullable>
+  <SelfContained>true</SelfContained>
+  <PublishSingleFile>true</PublishSingleFile>
+  <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+  <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  <NuGetAudit>false</NuGetAudit>
+  <Version>1.2.2</Version>
+  <ApplicationIcon>assets/app.ico</ApplicationIcon>
+</PropertyGroup>
+<PropertyGroup Condition="'$(Lite)'=='true'">
+  <DefineConstants>$(DefineConstants);LITE</DefineConstants>
+  <AssemblyName>ClickTalkLite</AssemblyName>
+</PropertyGroup>
+<ItemGroup>
+  <Compile Remove="Check.cs" />
+  <Resource Include="assets/*.png" />
+  <EmbeddedResource Include="legal/*.txt"><LogicalName>%(Filename)%(Extension)</LogicalName></EmbeddedResource>
+</ItemGroup>
+<ItemGroup Condition="'$(Lite)'!='true'">
+  <PackageReference Include="org.k2fsa.sherpa.onnx.runtime.win-x64" Version="2.0.4" />
+  <Reference Include="sherpa-onnx"><HintPath>assets/sherpa-onnx.dll</HintPath></Reference>
+  <Content Include="../model/model.int8.onnx" Link="model.int8.onnx" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  <EmbeddedResource Include="../model/tokens.txt;../model/zh.wav"><LogicalName>%(Filename)%(Extension)</LogicalName></EmbeddedResource>
+</ItemGroup>
+</Project>
+
+
+
+
+
