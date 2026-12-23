@@ -64,6 +64,7 @@ sealed partial class Home {
         Item("浮窗外观",()=>{ShowPanel();Go(6);});
         Item("按键设置",()=>{ShowPanel();Go(3);});
         menu.Items.Add(new Forms.ToolStripSeparator());
+        Item(FeedbackLabel,OpenFeedback);
         Item("退出轻按",ExitApp);
         var icon=System.Drawing.Icon.ExtractAssociatedIcon(Environment.ProcessPath!)??System.Drawing.SystemIcons.Application;
         tray=new Forms.NotifyIcon{Icon=icon,ContextMenuStrip=menu,Text="轻按",Visible=true};

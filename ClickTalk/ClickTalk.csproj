@@ -13,7 +13,7 @@
   <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
   <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
   <NuGetAudit>false</NuGetAudit>
-  <Version>1.2.2</Version>
+  <Version>1.2.3</Version>
   <ApplicationIcon>assets/app.ico</ApplicationIcon>
 </PropertyGroup>
 <PropertyGroup Condition="'$(Lite)'=='true'">

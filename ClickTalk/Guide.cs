@@ -97,8 +97,26 @@ sealed partial class Home {
             Background=B(paper),BorderBrush=B(line),BorderThickness=new Thickness(1),Padding=new Thickness(10),Margin=new Thickness(0,0,0,8)};
         return e;
     }
+    const string FeedbackLabel="反馈问题（GitHub）";
+    const string FeedbackUrl="https://github.com/chinheki/ClickTalk/issues/1";
+    internal static ProcessStartInfo FeedbackLink()=>new(FeedbackUrl){UseShellExecute=true};
+    static void OpenFeedback(){
+        try { Process.Start(FeedbackLink())?.Dispose(); }
+        catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException or NotSupportedException) {
+            if(MessageBox.Show("无法打开浏览器。要复制反馈帖链接吗？\n\n"+FeedbackUrl,
+                FeedbackLabel,MessageBoxButton.YesNo,MessageBoxImage.Information)!=MessageBoxResult.Yes)return;
+            try { Clipboard.SetText(FeedbackUrl); }
+            catch (System.Runtime.InteropServices.ExternalException) {
+                MessageBox.Show("剪贴板暂时不可用。请在浏览器里打开\n"+FeedbackUrl,FeedbackLabel);
+            }
+        }
+    }
     void Help(){
-        Add(T("哪里遇到了问题？",24,ink,true,12));
+        var feedback=Btn("去 GitHub 反馈",OpenFeedback);
+        feedback.HorizontalAlignment=HorizontalAlignment.Right;
+        feedback.Margin=new Thickness(0,0,0,12);
+        feedback.ToolTip="在浏览器中打开公开反馈帖，登录 GitHub 后可留言";
+        Add(Pair(T("哪里遇到了问题？",24,ink,true,12),feedback,275));
         Add(FAQ("装了电池，按键没反应，也没有灯光或声音","RC001 无需按电源键开机。没有灯光、没有声音也能配对，只看蓝牙列表。先点「搜索附近」，再同时按住主页和菜单约 3–5 秒。仍未出现时，取出两节电池等 3–5 分钟，按槽内正负极换上两节新 AAA 电池重试。2 Pro 请用 USB-C 充电。",true),
             FAQ("不知道型号，找不到主页和菜单","点右上角「••• → 选择遥控器」，黑色电源键是电池款，浅色是充电款。不确定就选自动查找。看大圆盘下方左侧一列，第二颗小房子是主页，第三颗三条线是菜单。图片上有两个橙色圆圈。"),
             FAQ("不知道怎么打开蓝牙设置","点下方「打开蓝牙设置」。也可按住键盘 Windows 徽标键，再按 I。Windows 11 选「蓝牙和设备」，Windows 10 选「设备 → 蓝牙和其他设备」。打开 Bluetooth，点「添加设备 / Add device」，再选第一项 Bluetooth。没有蓝牙开关时，检查蓝牙适配器及驱动。"),
@@ -115,7 +133,8 @@ sealed partial class Home {
             H(Btn("打开蓝牙设置",OpenSettings),Btn("回到配对",()=>Go(1),true),Btn("回到语音",()=>Go(5))));
     }
     void About(){
-        var p=V(T("轻按 "+Edition+"  1.2.2   ·   Windows x64",20,ink,true,8),
+        var version=typeof(Home).Assembly.GetName().Version?.ToString(3);
+        var p=V(T("轻按 "+Edition+"  "+version+"   ·   Windows x64",20,ink,true,8),
 #if LITE
             T("小米蓝牙遥控器 2 / 2 Pro 的非官方助手。只在按住时向 VB-CABLE 传输声音，不保存录音，不包含语音识别模型。",14,muted,false,10),
 #else

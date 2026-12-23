@@ -117,7 +117,8 @@ sealed partial class Home:Window{
         var m=new ContextMenu{FontSize=16,Placement=PlacementMode.MousePoint};
         void Item(string text,Action action){var i=new MenuItem{Header=text,Padding=new Thickness(10,7,12,7)};i.Click+=(_,_)=>action();m.Items.Add(i);}
         Item("重新检测",()=>Refresh(true));Item("选择遥控器",()=>Go(0));Item("语音设置",()=>Go(2));Item("浮窗外观",()=>Go(6));
-        Item("遇到问题",()=>Go(4));if(!Installed())Item("安装到此电脑",Install);
+        Item("遇到问题",()=>Go(4));Item(FeedbackLabel,OpenFeedback);
+        if(!Installed())Item("安装到此电脑",Install);
         Item("关于与许可",About);Item("退出轻按",ExitApp);m.IsOpen=true;
     }
     void Add(params UIElement[] elements){foreach(var e in elements)main.Children.Add(e);}
@@ -139,7 +140,8 @@ sealed partial class Home:Window{
             Go(i);
             var el=(FrameworkElement)Content;
             el.Width=542;el.Height=516;el.Measure(new Size(590,550));el.Arrange(new Rect(0,0,590,550));el.UpdateLayout();
-            System.IO.File.AppendAllText(System.IO.Path.Combine(path,"layout.txt"),$"{i} body {el.RenderSize} main {main.RenderSize} viewport {scroll.ViewportWidth}x{scroll.ViewportHeight}\n");var bitmap=new RenderTargetBitmap(590,550,96,96,PixelFormats.Pbgra32);
+            System.IO.File.AppendAllText(System.IO.Path.Combine(path,"layout.txt"),$"{i} body {el.RenderSize} main {main.RenderSize} viewport {scroll.ViewportWidth}x{scroll.ViewportHeight}\n");
+            var bitmap=new RenderTargetBitmap(1180,1100,192,192,PixelFormats.Pbgra32);
             var dv=new DrawingVisual();
             using(var dc=dv.RenderOpen()){dc.DrawRectangle(B(paper),null,new Rect(0,0,590,550));dc.DrawRectangle(new VisualBrush(el){Stretch=Stretch.None,AlignmentX=AlignmentX.Center,AlignmentY=AlignmentY.Center,ViewboxUnits=BrushMappingMode.Absolute,Viewbox=new Rect(0,0,590,550)},null,new Rect(0,0,590,550));}
             bitmap.Render(dv);

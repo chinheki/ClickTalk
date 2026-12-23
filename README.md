@@ -10,8 +10,8 @@
 
 | 下载 Windows 64 位版 | 适合你，如果你想…… | 解压后双击 |
 | --- | --- | --- |
-| **[下载完整版 · 231 MB](https://github.com/chinheki/ClickTalk/releases/download/v1.2.2/ClickTalk-v1.2.2-win-x64.zip)** | 直接把中文、英语转成文字，也能随时切换到仅收音 | `ClickTalk.exe` |
-| **[下载轻量版 · 69 MB](https://github.com/chinheki/ClickTalk/releases/download/v1.2.2/ClickTalkLite-v1.2.2-win-x64.zip)** | 只用按键，或让 ChatGPT 等应用自己听写。轻量版不带文字识别模型 | `ClickTalkLite.exe` |
+| **[下载完整版 · 231 MB](https://github.com/chinheki/ClickTalk/releases/download/v1.2.3/ClickTalk-v1.2.3-win-x64.zip)** | 直接把中文、英语转成文字，也能随时切换到仅收音 | `ClickTalk.exe` |
+| **[下载轻量版 · 69 MB](https://github.com/chinheki/ClickTalk/releases/download/v1.2.3/ClickTalkLite-v1.2.3-win-x64.zip)** | 只用按键，或让 ChatGPT 等应用自己听写。轻量版不带文字识别模型 | `ClickTalkLite.exe` |
 
 右键点击下载好的 ZIP，选 **「全部解压」**，再打开解压后的文件夹，双击上表中的程序。首次启动需要一点时间。想从开始菜单打开，可在软件右上角选「••• → 安装到此电脑」。
 
@@ -19,10 +19,10 @@
 
 ### 下载或打开时看到安全提示怎么办？
 
-轻按 v1.2.2 的两个版本都没有数字签名。下载时，Edge 可能提示「不常下载」。首次打开时，Windows 可能显示「未知发布者」或「Windows 已保护你的电脑」。
+轻按 v1.2.3 的两个版本都没有数字签名。下载时，Edge 可能提示「不常下载」。首次打开时，Windows 可能显示「未知发布者」或「Windows 已保护你的电脑」。
 
-- **先确认来源。** 请从本页上方的链接或 [轻按发布页](https://github.com/chinheki/ClickTalk/releases/tag/v1.2.2) 下载。来源不明、文件校验不一致或安全软件报告病毒时，请停止运行。
-- **如果系统直接阻止运行，请保留安全防护。** Windows 11 的「智能应用控制」可能会拦截未签名的程序，无法为单个应用放行。请勿关闭杀毒软件或系统保护。可以到[问题反馈页](https://github.com/chinheki/ClickTalk/issues/new)告诉我们 Windows 版本和提示原文，请隐去个人信息。
+- **先确认来源。** 请从本页上方的链接或 [轻按发布页](https://github.com/chinheki/ClickTalk/releases/tag/v1.2.3) 下载。来源不明、文件校验不一致或安全软件报告病毒时，请停止运行。
+- **如果系统直接阻止运行，请保留安全防护。** Windows 11 的「智能应用控制」可能会拦截未签名的程序，无法为单个应用放行。请勿关闭杀毒软件或系统保护。可以到[问题反馈页](https://github.com/chinheki/ClickTalk/issues/1)告诉我们 Windows 版本和提示原文，请隐去个人信息。
 
 <details>
 <summary>如何核对下载的 ZIP？</summary>
@@ -31,10 +31,10 @@
 2. 复制下面这行命令，粘贴后按回车。它只读取压缩包并计算校验值。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -Path .\ClickTalk*-v1.2.2-win-x64.zip | Format-List Path,Hash
+Get-FileHash -Algorithm SHA256 -Path .\ClickTalk*-v1.2.3-win-x64.zip | Format-List Path,Hash
 ```
 
-3. 找到与下载文件同名的那一项，将 <code>Hash</code> 后的一整串字符与 [v1.2.2 校验值](https://github.com/chinheki/ClickTalk/blob/v1.2.2/SHA256SUMS.txt) 对照，字母大小写可以忽略。完全一致说明文件与发布时相同。校验值不能保证软件安全。
+3. 找到与下载文件同名的那一项，将 <code>Hash</code> 后的一整串字符与 [v1.2.3 校验值](https://github.com/chinheki/ClickTalk/blob/v1.2.3/SHA256SUMS.txt) 对照，字母大小写可以忽略。完全一致说明文件与发布时相同。校验值不能保证软件安全。
 
 微软说明 · [Edge 下载提示](https://support.microsoft.com/zh-cn/edge/how-can-smartscreen-help-protect-me-in-microsoft-edge) · [Windows 11 智能应用控制](https://support.microsoft.com/zh-cn/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions)
 
@@ -49,7 +49,7 @@ Get-FileHash -Algorithm SHA256 -Path .\ClickTalk*-v1.2.2-win-x64.zip | Format-Li
 3. 靠近电脑，同时按住下图橙圈里的 **主页键（小房子）和菜单键（三条线）约 3–5 秒**。没有灯光、没有声音也没关系，**看蓝牙列表里有没有出现遥控器**。
 4. 点「搜索附近」，选择 `MI RC` 或「小米蓝牙语音遥控器」。如果没找到，点「打开蓝牙设置」，在 Windows 里选「添加设备 → 蓝牙」，再试一次。配好后回到轻按，点「已配对，去试说」。
 
-<img src="docs/Pairing.png" alt="配对时同时按住左侧上下相邻的主页键和菜单键" width="510">
+<img src="docs/Models.png" alt="对照图片选择遥控器，也可自动查找型号" width="420"> <img src="docs/Pairing.png" alt="配对时同时按住左侧上下相邻的主页键和菜单键" width="420">
 
 RC001 已用实机验证。软件也提供 RC003 的配对和按键图，尚未用这款实机验证全部功能。遥控器改连电脑后，再用来控制电视时可能需要重新配对。
 
@@ -85,6 +85,12 @@ RC001 已用实机验证。软件也提供 RC003 的配对和按键图，尚未�
 <img src="docs/Buttons.png" width="455" alt="按键设置，点选遥控器按键后即可设置附加动作">
 
 </details>
+
+## 怎么反馈问题？
+
+点右上角「••• → 反馈问题（GitHub）」，或右键单击任务栏的绿色波形图标，选「反馈问题（GitHub）」。也可以在「遇到问题」页点「去 GitHub 反馈」。
+
+浏览器会打开[轻按的公开反馈帖](https://github.com/chinheki/ClickTalk/issues/1)。已有的留言可以直接看，登录 GitHub 后才能发表评论。轻按只打开网页，**不会自动提交内容**。请在发布前去掉录音、聊天记录、姓名和联系方式等个人信息。
 
 ## 常见问题
 

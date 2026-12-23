@@ -37,6 +37,9 @@ static class Program {
     }
     public static void Assert(bool ok,string label){if(!ok)throw new Exception("失敗 "+label);}
     static string Tests(){
+        var feedback=Home.FeedbackLink();
+        Assert(feedback.UseShellExecute && feedback.FileName=="https://github.com/chinheki/ClickTalk/issues/1"
+            && feedback.Arguments.Length==0 && feedback.ArgumentList.Count==0,"公开反馈帖链接");
         var d=new Decoder(); d.Feed(new byte[]{0x11,0x70});
         Assert(d.Samples[1]*32768==2&&d.Samples[2]*32768==13,"ADPCM");
         Assert(Search.Known("MI RC")&&Search.Known("小米蓝牙语音遥控器")&&!Search.Known("MI Mouse"),"裝置過濾");
